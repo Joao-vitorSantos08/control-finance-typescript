@@ -1,4 +1,6 @@
 import Modal from "../../components/Modal";
+import CardsResumo from "../../components/CardsResumo";
+import DistribuicaoGastos from "../../components/DistribuicaoGastos";
 import { useFinance } from "../../hooks/useFinance";
 import Transacoes from "../../components/trasacoes";
 import { useRegister } from "../../hooks/useRegister";
@@ -23,33 +25,43 @@ const Dashboard = () => {
       </div>
       <div className="flex">
         <main className="w-full">
-          <section className="mx-auto max-w-1/2  m-4  rounded-2xl bg-white p-6 shadow-lg">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Saldo atual disponível
+          <div className="mx-auto my-4 grid w-full max-w-5xl grid-cols-1 gap-4 px-4 md:grid-cols-3">
+            <section className="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-lg md:col-span-2">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Saldo atual disponível
+                </p>
+                <button
+                  type="button"
+                  className="rounded-full bg-emerald-700 px-4 py-2 text-xs font-semibold text-white"
+                  onClick={() => toggleModal()}
+                >
+                  + Nova transação
+                </button>
+              </div>
+
+              <h1 className="mt-4 text-4xl font-extrabold text-emerald-900">
+                {saldo.toLocaleString("pt-BR", {
+                  style: "currency",
+                  currency: "BRL",
+                })}
+              </h1>
+
+              <p className="absolute top-1/7 left-1/2 -translate-x-1/2 ">
+                {modal && <Modal />}
               </p>
-              <button
-                type="button"
-                className="rounded-full bg-emerald-700 px-4 py-2 text-xs font-semibold text-white"
-                onClick={() => toggleModal()}
-              >
-                + Nova transação
-              </button>
+            </section>
+
+            <CardsResumo />
+          </div>
+
+          <div className="mx-auto my-4 grid w-full max-w-5xl grid-cols-1 items-start gap-4 px-4 md:grid-cols-3">
+            <div className="md:col-span-2">
+              <Transacoes />
             </div>
 
-            <h1 className="mt-4 text-4xl font-extrabold text-emerald-900">
-              {saldo.toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL",
-              })}
-            </h1>
-
-            <p className="absolute top-1/7 left-1/2 -translate-x-1/2 ">
-              {modal && <Modal />}
-            </p>
-          </section>
-
-          <Transacoes />
+            <DistribuicaoGastos />
+          </div>
         </main>
       </div>
     </div>

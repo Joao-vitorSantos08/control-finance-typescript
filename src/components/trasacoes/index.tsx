@@ -9,7 +9,7 @@ const Transacoes = () => {
 
   return (
     <div>
-      <section className="mx-auto my-4 w-full max-w-3xl px-4">
+      <section className="w-full">
         <h2 className="text-xl font-bold text-slate-900">Últimas transações</h2>
         <p className="text-sm text-slate-500">
           Registro de fluxo financeiro em tempo real
@@ -36,7 +36,7 @@ const Transacoes = () => {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold text-slate-900">
-                    {t.Descriacao}
+                    {t.Descricao}
                   </p>
                   <div className="mt-1 flex items-center gap-2">
                     <span className="rounded-full bg-[#f2f3ff] px-2 py-0.5 text-xs font-medium text-slate-600">
