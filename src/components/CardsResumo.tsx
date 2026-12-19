@@ -24,9 +24,9 @@ const CardsResumo = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-lg">
+      <div className="flex flex-1 flex-col justify-between gap-3 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-xl text-green-700">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-100 text-lg text-green-700">
             <FiPlus />
           </div>
           <span className="text-sm font-medium text-slate-600">Receitas</span>
@@ -36,9 +36,9 @@ const CardsResumo = () => {
         </p>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-lg">
+      <div className="flex flex-1 flex-col justify-between gap-3 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-xl text-red-600">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-100 text-lg text-red-600">
             <FiArrowUp />
           </div>
           <span className="text-sm font-medium text-slate-600">Despesas</span>

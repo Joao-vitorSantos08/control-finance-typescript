@@ -66,7 +66,7 @@ const DistribuicaoGastos = () => {
   }, [transacoes]);
 
   return (
-    <section className="w-full rounded-2xl bg-white p-6 shadow-lg">
+    <section className="h-full w-full rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
       <h2 className="text-xl font-bold text-slate-900">
         Distribuição de Gastos
       </h2>
