@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
-import { useRegister } from "../contexts/AuthContext";
+import { useRegister } from "../hooks/useRegister";
 
 const Private = ({ children }: { children: ReactNode }) => {
   const { user, loading} = useRegister();

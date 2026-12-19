@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useRegister } from "../../contexts/AuthContext";
+import { useRegister } from "../../hooks/useRegister";
 import { useState } from "react";
 
 const Register = () => {

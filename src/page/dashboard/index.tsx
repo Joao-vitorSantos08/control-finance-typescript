@@ -1,7 +1,7 @@
 import Modal from "../../components/Modal";
-import { useFinance } from "../../contexts/FinanceContext";
+import { useFinance } from "../../hooks/useFinance";
 import Transacoes from "../../components/trasacoes";
-import { useRegister } from "../../contexts/AuthContext";
+import { useRegister } from "../../hooks/useRegister";
 
 const Dashboard = () => {
   const { saldo, modal, toggleModal } = useFinance();

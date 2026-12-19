@@ -1,5 +1,5 @@
 import { FiArrowDownLeft, FiArrowUpRight } from "react-icons/fi";
-import { useFinance } from "../../contexts/FinanceContext";
+import { useFinance } from "../../hooks/useFinance";
 
 const emReais = (valor: number) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

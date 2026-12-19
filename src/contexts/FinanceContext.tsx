@@ -1,13 +1,12 @@
 import {
   createContext,
   type ReactNode,
-  useContext,
   useEffect,
   useState,
 } from "react";
 import { db } from "../service/firebaseConnection";
 import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
-import { useRegister } from "./AuthContext";
+import { useRegister } from "../hooks/useRegister";
 
 export type TipoTransacao = "renda" | "despesa";
 
@@ -43,7 +42,7 @@ type FinanceContextType = {
   ) => void;
 };
 
-const FinanceContex = createContext<FinanceContextType | undefined>(undefined);
+export const FinanceContex = createContext<FinanceContextType | undefined>(undefined);
 
 export const FinanceContexProvider = ({
   children,
@@ -101,7 +100,7 @@ export const FinanceContexProvider = ({
       setSaldo(0);
       return;
     }
-    git
+
     if (TipoTransacao === "despesa") {
       setSaldo(saldo - valor);
     } else {
@@ -132,15 +131,4 @@ export const FinanceContexProvider = ({
       {children}
     </FinanceContex.Provider>
   );
-};
-
-export const useFinance = () => {
-  const contexto = useContext(FinanceContex);
-
-  if (!contexto)
-    throw new Error(
-      "useFinance precisa estar dentro de um FinanceContexProvider",
-    );
-
-  return contexto;
 };

@@ -2,7 +2,6 @@ import {
   createContext,
   useState,
   type ReactNode,
-  useContext,
   useEffect,
 } from "react";
 import {
@@ -28,7 +27,7 @@ type AuthContextType = {
   logout: () => Promise<void>;
 };
 
-const AuthContext = createContext<AuthContextType | null>(null);
+export const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -90,14 +89,4 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </AuthContext.Provider>
   );
-};
-
-export const useRegister = () => {
-  const contexto = useContext(AuthContext);
-  if (!contexto) {
-    throw new Error(
-      "useRegister deve ser usado dentro de um AuthContextProvider",
-    );
-  }
-  return contexto;
 };

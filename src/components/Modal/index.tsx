@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { useFinance } from "../../hooks/useFinance";
 import {
-  useFinance,
   type TipoTransacao,
   type Categorias,
 } from "../../contexts/FinanceContext";
