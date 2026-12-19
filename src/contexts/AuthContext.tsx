@@ -44,11 +44,7 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
     return () => unsub();
   }, []);
 
-  const registerUser = async (
-    name: string,
-    email: string,
-    password: string,
-  ) => {
+  const registerUser = async (name: string, email: string, password: string) => {
     try {
       const credencial = await createUserWithEmailAndPassword(
         auth,
