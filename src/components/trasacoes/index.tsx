@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FiArrowDownLeft, FiArrowUpRight } from "react-icons/fi";
 import { useFinance } from "../../hooks/useFinance";
 import type { Filtro } from "../../contexts/FinanceContext";
+import { FiTrash2 } from "react-icons/fi";
 
 const emReais = (valor: number) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -13,7 +14,7 @@ const opcoesFiltro: { valor: Filtro; label: string }[] = [
 ];
 
 const Transacoes = () => {
-  const { transacoes } = useFinance();
+  const { transacoes, Deletetrasacao} = useFinance();
   const [filtro, setFiltro] = useState<Filtro>("todas");
 
   const transacoesFiltradas =
@@ -39,6 +40,7 @@ const Transacoes = () => {
               }`}
             >
               {opcao.label}
+    
             </button>
           ))}
         </div>
@@ -84,6 +86,7 @@ const Transacoes = () => {
               >
                 {ehRenda ? "+" : "-"} {emReais(t.valor)}
               </p>
+              <FiTrash2 onClick={() => Deletetrasacao(t.id)} className="w-5 h-5 m-2 cursor-pointer hover:text-red-600 rounded-2xl" />
             </li>
           );
         })}

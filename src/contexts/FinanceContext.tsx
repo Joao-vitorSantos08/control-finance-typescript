@@ -1,11 +1,14 @@
-import {
-  createContext,
-  type ReactNode,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, type ReactNode, useEffect, useState } from "react";
 import { db } from "../service/firebaseConnection";
-import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  getDocs,
+  query,
+  where,
+  doc,
+  deleteDoc,
+} from "firebase/firestore";
 import { useRegister } from "../hooks/useRegister";
 
 export type TipoTransacao = "renda" | "despesa";
@@ -34,6 +37,7 @@ type FinanceContextType = {
   transacoes: Trasacaoes[];
   modal: boolean;
   toggleModal: () => void;
+  Deletetrasacao: (id: string) => Promise<void>;
   registrar: (
     TipoTransacao: TipoTransacao,
     valor: number,
@@ -42,7 +46,9 @@ type FinanceContextType = {
   ) => void;
 };
 
-export const FinanceContex = createContext<FinanceContextType | undefined>(undefined);
+export const FinanceContex = createContext<FinanceContextType | undefined>(
+  undefined,
+);
 
 export const FinanceContexProvider = ({
   children,
@@ -94,7 +100,8 @@ export const FinanceContexProvider = ({
     TipoTransacao: TipoTransacao,
     valor: number,
     Descricao: string,
-    categoria: Categorias) => {
+    categoria: Categorias,
+  ) => {
     if (!user) {
       setTransacoes([]);
       setSaldo(0);
@@ -107,7 +114,7 @@ export const FinanceContexProvider = ({
       setSaldo(saldo + valor);
     }
 
-   const docRef = await addDoc(collection(db, "transacao"), {
+    const docRef = await addDoc(collection(db, "transacao"), {
       TipoTransacao: TipoTransacao,
       valor: valor,
       Descricao: Descricao,
@@ -115,8 +122,10 @@ export const FinanceContexProvider = ({
       userID: user.uid,
     });
 
-    setTransacoes((prev) => [...prev, {id: docRef.id, TipoTransacao, valor, Descricao: Descricao, categoria
-    }])
+    setTransacoes((prev) => [
+      ...prev,
+      { id: docRef.id, TipoTransacao, valor, Descricao: Descricao, categoria },
+    ]);
   };
 
   const [modal, setModal] = useState<boolean>(false);
@@ -124,9 +133,32 @@ export const FinanceContexProvider = ({
     setModal(!modal);
   };
 
+  const Deletetrasacao = async (id: string) => {
+    const transacaoAlvo = transacoes.find((item) => item.id === id);
+    if (!transacaoAlvo) return;
+    
+    const docRef = doc(db, "transacao", id);
+
+    await deleteDoc(docRef);
+    setTransacoes((prev) => prev.filter((item) => item.id !== id));
+
+    setSaldo((prev) =>
+      transacaoAlvo.TipoTransacao === "despesa"
+        ? prev + transacaoAlvo.valor
+        : prev - transacaoAlvo.valor,
+    );
+  };
+
   return (
     <FinanceContex.Provider
-      value={{ registrar, saldo, transacoes, toggleModal, modal }}
+      value={{
+        registrar,
+        toggleModal,
+        Deletetrasacao,
+        saldo,
+        transacoes,
+        modal,
+      }}
     >
       {children}
     </FinanceContex.Provider>
