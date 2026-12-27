@@ -38,7 +38,7 @@ Durante o desenvolvimento, o foco foi estruturar o cadastro e o controle de rece
 
 ---
 
-## Ou Acesse por aqui
+## Acesse o site por aqui
 
 <p align="center">
   <a href="https://control-finance-typescript.vercel.app/" target="_blank">
