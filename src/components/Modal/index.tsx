@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useFinance } from "../../hooks/useFinance";
 import {
   type TipoTransacao,
@@ -12,11 +12,29 @@ const Modal = () => {
   const [valor, setValor] = useState("");
   const [TipoTransacao, setTipoTransacao] = useState<TipoTransacao>("renda");
   const [Categoria, setCategoria] = useState<Categorias>("Trabalho/Renda");
+  const [erroValor, setErroValor] = useState("");
+  const [erroDescricao, setErroDescricao] = useState("");
 
-  const registrarTrasacao = (e) => {
+  const registrarTrasacao = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErroValor("");
+    setErroDescricao("");
     const valorN: number = Number(valor);
+    let temErro = false;
 
+    if (!descricao.trim()) {
+      setErroDescricao("Digite uma descrição.");
+      temErro = true;
+    }
+
+    if (!valor.trim()) {
+      setErroValor("Preencha o campo com um valor.");
+      temErro = true;
+    } else if (isNaN(valorN) || valorN <= 0) {
+      setErroValor("Digite um valor maior que zero.");
+      temErro = true;
+    }
+    if (temErro) return;
     registrar(TipoTransacao, valorN, descricao, Categoria);
     setValor("");
     setdescricao("");
@@ -74,6 +92,7 @@ const Modal = () => {
             onChange={(e) => setValor(e.target.value)}
             className="w-full rounded-2xl bg-slate-100 p-2 text-sm font-semibold"
           />
+          {erroValor && <p style={{ color: "red" }}>{erroValor}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -91,6 +110,7 @@ const Modal = () => {
             placeholder="Ex: Supermercado Central, Salário..."
             className="w-full rounded-2xl bg-slate-100 p-2 text-sm font-semibold"
           />
+          {erroDescricao && <p style={{ color: "red" }}>{erroDescricao}</p>}
         </div>
       </section>
 
