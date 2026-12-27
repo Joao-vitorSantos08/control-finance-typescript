@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,  } from "react";
 import { Link } from "react-router-dom";
 import { useRegister } from "../../hooks/useRegister";
 
@@ -7,7 +7,7 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = async (e) => {
+  const handleLogin = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     await login(email, password);
   };

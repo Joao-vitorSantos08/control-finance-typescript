@@ -8,7 +8,7 @@ const Register = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const register = (e) => {
+  const register = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     registerUser(nome, email, password)
   }
