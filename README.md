@@ -51,8 +51,6 @@ Durante o desenvolvimento, o foco foi estruturar o cadastro e o controle de rece
   </a>
 </p>
 
----
-
 ## 🛠 Tecnologias
 
 Ferramentas:
