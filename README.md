@@ -31,14 +31,19 @@ Durante o desenvolvimento, o foco foi estruturar o cadastro e o controle de rece
 - [x] Validação manual de formulário com feedback de erro independente para valor e descrição.
 - [x] Integração com **React + TypeScript** para maior segurança e previsibilidade nos dados.
 
-<!-- 
 ## 🎨 Layout
-(Adicione suas capturas de tela aqui quando estiver pronto)
--->
 
----
+<p>
+  <img src="page_register.png" alt="Mobile1" width="50%" />
+</p>
+<p>
+  <img src="page_login.png" alt="Mobile2" width="50%" />
+</p>
+<p>
+  <img src="Dashboard.png" alt="Mobile3" width="50%" />
+</p>
 
-## Acesse o site por aqui
+# Acesse o site por aqui
 
 <p align="center">
   <a href="https://control-finance-typescript.vercel.app/" target="_blank">
