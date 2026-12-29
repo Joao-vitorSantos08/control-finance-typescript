@@ -20,7 +20,6 @@
 
 Durante o desenvolvimento, o foco foi estruturar o cadastro e o controle de receitas e despesas com tipagem bem definida nos contextos, hooks e componentes, além de tratar os erros dos formulários manualmente.
 
----
 
 ## ⚙️ Funcionalidades
 
@@ -61,9 +60,8 @@ Ferramentas:
 - **[Vite](https://vite.dev/)**
 
 #### **Back-End / Banco de Dados**
-- **[Firebase](https://firebase.google.com/)**
+- **[Firebase](https://firebase.google.com/)**<br/>
 
----
 
 ## 💪 Como contribuir para o projeto
 
@@ -73,7 +71,7 @@ Ferramentas:
 4. Envie as suas alterações: `git push origin my-feature`
 > Caso tenha alguma dúvida confira este [guia de como contribuir no GitHub](./CONTRIBUTING.md)
 
----
+
 
 ## 👨‍💻 Autor
 
